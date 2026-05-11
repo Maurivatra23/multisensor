@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartHome Sensor X - La casa inteligente del futuro</title>
+
+<style>
+    /* Reset y tipografía */
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+        font-family: 'Segoe UI', Arial, sans-serif;
+        background: linear-gradient(135deg, #e0f7fa, #f3e5f5);
+        color: #1f2937;
+    }
+    a { text-decoration: none; }
+
+    /* Header moderno con animación */
+    header {
+        background: linear-gradient(135deg, #6366f1, #06b6d4);
+        color: white;
+        text-align: center;
+        padding: 120px 20px 80px 20px;
+        position: relative;
+        overflow: hidden;
+    }
+    header h1 {
+        font-size: 3.5em;
+        margin-bottom: 20px;
+        animation: slideDown 1s ease forwards;
+    }
+    header p {
+        font-size: 1.3em;
+        margin-bottom: 30px;
+        opacity: 0;
+        animation: fadeIn 2s ease forwards 0.5s;
+    }
+    .btn {
+        display: inline-block;
+        padding: 18px 35px;
+        background: #facc15;
+        color: #1f2937;
+        font-weight: bold;
+        border-radius: 12px;
+        font-size: 1.1em;
+        transition: 0.3s;
+        animation: fadeIn 2s ease forwards 1s;
+        cursor: pointer;
+    }
+    .btn:hover { background: #eab308; transform: scale(1.05); }
+
+    @keyframes slideDown { from { transform: translateY(-50px); opacity:0; } to { transform: translateY(0); opacity:1; } }
+    @keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+
+    /* Secciones */
+    section { max-width: 1200px; margin: auto; padding: 80px 20px; }
+
+    h2 {
+        font-size: 2.5em;
+        margin-bottom: 40px;
+        text-align: center;
+        color: #6366f1;
+        position: relative;
+    }
+    h2::after {
+        content: '';
+        display: block;
+        width: 60px;
+        height: 4px;
+        background: #06b6d4;
+        margin: 15px auto 0 auto;
+        border-radius: 2px;
+    }
+    p { font-size: 1.2em; line-height: 1.8em; text-align: center; margin-bottom: 30px; }
+
+    /* Grid de tarjetas */
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+    .card {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        text-align: center;
+        transition: transform 0.4s, box-shadow 0.4s;
+        position: relative;
+        overflow: hidden;
+    }
+    .card:hover {
+        transform: translateY(-15px) rotate(-1deg);
+        box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+    }
+    .card img {
+        width: 90px;
+        margin-bottom: 20px;
+        transition: transform 0.5s;
+    }
+    .card:hover img { transform: rotate(10deg) scale(1.1); }
+    .card h3 { margin-bottom: 15px; color: #06b6d4; }
+    .card p { color: #374151; }
+
+    /* Caja de precio */
+    .price-box {
+        text-align: center;
+        background: linear-gradient(135deg, #6366f1, #06b6d4);
+        color: white;
+        padding: 60px 20px;
+        border-radius: 25px;
+        margin: 60px 0;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+    }
+    .price-box .price { font-size: 3.5em; font-weight: bold; margin: 25px 0; }
+    .price-box .btn { background: #fcd34d; color: #1f2937; font-size: 1.2em; }
+
+    /* Footer */
+    footer { text-align: center; padding: 25px; background: #1f2937; color: white; font-size: 14px; }
+
+    /* Animaciones de fade-in para secciones */
+    .fade-in { opacity: 0; transform: translateY(20px); animation: appear 1s forwards; }
+    .fade-in:nth-child(1) { animation-delay: 0.3s; }
+    .fade-in:nth-child(2) { animation-delay: 0.6s; }
+    .fade-in:nth-child(3) { animation-delay: 0.9s; }
+    @keyframes appear { to { opacity:1; transform:translateY(0); } }
+
+    /* Modal para formulario */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 999;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0,0,0,0.6);
+        animation: fadeIn 0.4s;
+    }
+    .modal-content {
+        background: white;
+        margin: 5% auto;
+        padding: 40px 30px;
+        border-radius: 20px;
+        max-width: 500px;
+        box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+        position: relative;
+        animation: slideDown 0.5s ease forwards;
+    }
+    .close {
+        color: #6366f1;
+        position: absolute;
+        top: 15px;
+        right: 20px;
+        font-size: 30px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    .modal-content input, .modal-content textarea {
+        width: 100%;
+        padding: 12px 15px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        font-size: 1em;
+        transition: 0.3s;
+    }
+    .modal-content input:focus, .modal-content textarea:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 8px rgba(99,102,241,0.3);
+        outline: none;
+    }
+    .modal-content button {
+        background: #6366f1;
+        color: white;
+        font-weight: bold;
+        padding: 15px;
+        border-radius: 12px;
+        font-size: 1.1em;
+        cursor: pointer;
+        border: none;
+        transition: 0.3s;
+        width: 100%;
+    }
+    .modal-content button:hover { background: #06b6d4; transform: scale(1.05); }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>SmartHome Sensor X</h1>
+    <p>Transforma tu hogar en un espacio inteligente, seguro y eficiente automáticamente</p>
+    <!-- Botón abre modal -->
+    <span class="btn" id="openModal">Comprar ahora</span>
+</header>
+
+<!-- Secciones de la página (Qué es, Funciones, Sensores, Cómo funciona) -->
+<section class="fade-in">
+    <h2>🚀 ¿Qué es?</h2>
+    <p>SmartHome Sensor X es un sistema todo-en-uno que detecta movimiento, regula luces, temperatura, puertas y ventanas, y optimiza el consumo eléctrico de tu hogar sin esfuerzo.</p>
+</section>
+
+<section class="fade-in">
+    <h2>⚡ Funciones principales</h2>
+    <div class="grid">
+        <!-- Tarjetas de funciones -->
+        <div class="card">
+            <img src="https://img.icons8.com/color/96/light-on.png" alt="Iluminación">
+            <h3>💡 Iluminación automática</h3>
+            <p>Detecta movimiento y ajusta la luz según la luminosidad del ambiente.</p>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/color/96/lock--v1.png" alt="Seguridad">
+            <h3>🔒
+        Seguridad inteligente</h3>
+            <p>Cierra puertas y ventanas automáticamente si detecta ausencia en el hogar.</p>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/color/96/dog.png" alt="Mascotas">
+            <h3>🐾 Modo mascotas</h3>
+            <p>Ajusta calefacción o aire acondicionado para el confort de tus mascotas.</p>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/color/96/electricity.png" alt="Ahorro energético">
+            <h3>⚡ Ahorro energético</h3>
+            <p>Apaga dispositivos eléctricos cuando no están en uso para ahorrar energía.</p>
+        </div>
+    </div>
+</section>
+
+<section class="fade-in">
+    <h2>📡 Sensores integrados</h2>
+    <div class="grid">
+        <div class="card">
+            <img src="https://img.icons8.com/color/96/motion-sensor.png" alt="Sensor de movimiento">
+            <h3>Sensor de movimiento</h3>
+            <p>Detecta presencia o ausencia de personas y mascotas.</p>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/color/96/sun--v1.png" alt="Sensor de luz">
+            <h3>Sensor de luminosidad</h3>
+            <p>Mide la luz natural del ambiente para ajustar iluminación.</p>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/color/96/temperature.png" alt="Sensor de temperatura">
+            <h3>Sensor de temperatura y humedad</h3>
+            <p>Controla automáticamente la climatización de tu hogar.</p>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/color/96/door.png" alt="Sensor de puertas">
+            <h3>Sensor de puertas y ventanas</h3>
+            <p>Detecta si están abiertas o cerradas y actúa según tu configuración.</p>
+        </div>
+    </div>
+</section>
+
+<section class="fade-in">
+    <h2>📲 Cómo funciona</h2>
+    <p>SmartHome Sensor X se conecta a tu red Wi-Fi o Zigbee, sincroniza todos tus dispositivos inteligentes y te permite controlarlo desde la app de tu teléfono con notificaciones en tiempo real.</p>
+
+    <div class="grid" style="margin-top:40px;">
+        <div class="card">
+            <img src="https://img.icons8.com/color/96/wifi.png" alt="Conexión Wi-Fi">
+            <h3>1️⃣ Conéctalo a tu red</h3>
+            <p>El sensor se integra fácilmente con tu red doméstica o mediante Zigbee/Z-Wave.</p>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/color/96/automation.png" alt="Sincronización">
+            <h3>2️⃣ Sincroniza tus dispositivos</h3>
+            <p>Automáticamente reconoce luces, ventiladores y sistemas inteligentes compatibles.</p>
+        </div>
+        <div class="card">
+            <img src="https://img.icons8.com/color/96/mobile.png" alt="Control desde app">
+            <h3>3️⃣ Controla desde tu app</h3>
+            <p>Configura, monitorea y recibe alertas desde tu teléfono móvil en tiempo real.</p>
+        </div>
+    </div>
+</section>
+
+<section class="fade-in">
+    <div class="price-box">
+        <h2>💰 Precio de lanzamiento</h2>
+        <p class="price">$199 USD</p>
+        <p>Incluye instalación básica y acceso a la app inteligente</p>
+        <!-- Botón abre modal -->
+        <span class="btn" id="openModal2">Comprar ahora</span>
+    </div>
+</section>
+
+<footer>
+    © 2026 SmartHome Sensor X - Todos los derechos reservados
+</footer>
+
+<!-- Modal para formulario -->
+<div id="modalCompra" class="modal">
+    <div class="modal-content">
+        <span class="close" id="cerrarModal">&times;</span>
+        <h2 style="text-align:center; color:#6366f1; margin-bottom:20px;">Ingresar tus datos</h2>
+        <form action="datos.php" method="POST">
+            <input type="text" name="nombre" placeholder="Nombre completo" required>
+            <input type="email" name="email" placeholder="Correo electrónico" required>
+            <input type="text" name="direccion" placeholder="Dirección">
+            <input type="tel" name="telefono" placeholder="Teléfono">
+            <textarea name="comentarios" placeholder="Comentarios o solicitudes"></textarea>
+            <button type="submit">Enviar datos</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Abrir modal
+    const modal = document.getElementById("modalCompra");
+    const openModalBtn = document.getElementById("openModal");
+    const openModalBtn2 = document.getElementById("openModal2");
+    const closeModal = document.getElementById("cerrarModal");
+
+    openModalBtn.onclick = () => { modal.style.display = "block"; }
+    openModalBtn2.onclick = () => { modal.style.display = "block"; }
+
+    closeModal.onclick = () => { modal.style.display = "none"; }
+
+    window.onclick = (event) => {
+        if(event.target == modal) modal.style.display = "none";
+    }
+</script>
+
+</body>
+</html>
